@@ -94,3 +94,58 @@ void postorder(node *cur)
     postorder(cur->right);
     cout << cur->data << endl;
 }
+
+class stack
+{
+    int top = -1;
+    vector<node *> arr;
+
+public:
+    int size = 0;
+    void push(node *val)
+    {
+        arr.push_back(val);
+        top++;
+        size++;
+    }
+    node *pop()
+    {
+
+        if (size == 0)
+        {
+            return nullptr;
+        }
+        node *tmp = arr.back();
+        arr.pop_back();
+        return tmp;
+    }
+    int empty()
+    {
+        return arr.empty() ? 0 : 1;
+    }
+};
+
+void st_load(stack &st, node *cur)
+{
+    while (cur != nullptr)
+    {
+        st.push(cur);
+        cur = cur->left;
+    }
+}
+
+void inorder_stack(node *cur)
+{
+    stack st;
+    node *tmp;
+
+    st_load(st, cur);
+
+    while (st.empty() != 0)
+    {
+        tmp = st.pop();
+        cout << tmp->data;
+        cout << endl;
+        st_load(st, tmp->right);
+    }
+}
