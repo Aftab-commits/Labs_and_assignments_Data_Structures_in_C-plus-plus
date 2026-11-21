@@ -56,3 +56,16 @@ node * search_iter(int val, node * cur){
     }
     return cur;
 }
+
+void inorder(node *cur)
+{
+    // this will display the tree in the inorder traversal
+    if (cur == nullptr)
+    {
+        return;
+    }
+
+    inorder(cur->left);
+    cout << cur->data << endl;
+    inorder(cur->right);
+}
