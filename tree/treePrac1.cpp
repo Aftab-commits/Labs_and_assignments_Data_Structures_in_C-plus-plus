@@ -43,3 +43,16 @@ node * search_recursive(int val, node * cur){
     }
     return cur;
 }
+
+node * search_iter(int val, node * cur){
+
+    while(cur != nullptr && cur->data != val){
+        if(val>cur->data){
+            cur = cur->right;
+        }
+        else{
+            cur = cur->left;
+        }
+    }
+    return cur;
+}
