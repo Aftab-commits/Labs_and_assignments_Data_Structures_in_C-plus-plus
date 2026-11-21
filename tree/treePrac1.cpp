@@ -149,3 +149,67 @@ void inorder_stack(node *cur)
         st_load(st, tmp->right);
     }
 }
+
+void print_leaf(node *cur)
+{   
+    if(cur == nullptr){
+        return;
+    }
+    if(cur->left == nullptr && cur->right == nullptr){
+        cout<<cur->data<<endl;
+    }
+    print_leaf(cur->left);
+    print_leaf(cur->right);
+}
+
+int main()
+{
+    // let me take some dummy data
+    int arr[] = {32, 45, 2, 23, 33, 55, 25,32};
+    node *root = nullptr;
+    for (int i = 0; i < sizeof(arr) / sizeof(arr[0]); i++)
+    {
+        root = insert(root, arr[i]);
+    }
+
+    cout << "Pre order through recursion: " << endl;
+    preorder(root);
+    cout << endl
+         << endl;
+
+    cout << "Inoroder through the stack: " << endl;
+    inorder_stack(root);
+    cout << endl
+         << endl;
+
+    cout << "Inoroder through recursion: " << endl;
+    inorder(root);
+    cout << endl
+         << endl;
+
+    cout << "Post order through recursion: " << endl;
+    postorder(root);
+    cout << endl
+         << endl;
+
+
+    cout<<"Printing leafs thorugh recursion: "<<endl;
+    print_leaf(root);
+    cout << endl
+         << endl;
+
+    int num = 32; 
+    if(search_recursive(num,root) == nullptr){
+        cout<<"The value "<<num<<" was not found in the tree."<<endl;
+    }
+    else{
+        cout<<"The value "<<num<<" has been found."<<endl;
+    }
+    int num2 = 58;
+    if(search_iter(num2,root) == nullptr){
+        cout<<"The value "<<num2<<" was not found in the tree."<<endl;
+    }
+    else{
+        cout<<"The value "<<num2<<" has been found."<<endl;
+    }  
+}
