@@ -69,3 +69,28 @@ void inorder(node *cur)
     cout << cur->data << endl;
     inorder(cur->right);
 }
+
+void preorder(node *cur)
+{
+    // this will display the tree in the preorder traversal
+    if (cur == nullptr)
+    {
+        return;
+    }
+
+    cout << cur->data << endl;
+    preorder(cur->left);
+    preorder(cur->right);
+}
+void postorder(node *cur)
+{
+    // this will display the tree in the postorder traversal
+    if (cur == nullptr)
+    {
+        return;
+    }
+
+    postorder(cur->left);
+    postorder(cur->right);
+    cout << cur->data << endl;
+}
