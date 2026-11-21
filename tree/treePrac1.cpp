@@ -2,6 +2,7 @@
 #include <vector>
 using namespace std;
 struct node
+
 {
     int data;
     node *right;
@@ -25,6 +26,20 @@ node *insert(node *cur, int val)
     if (val > cur->data)
     {
         cur->right = insert(cur->right, val);
+    }
+    return cur;
+}
+
+node * search_recursive(int val, node * cur){
+    // this will return the node with the mathcing value
+    if(cur == nullptr){
+        return nullptr;
+    }
+    if(cur->data<val){
+        return search_recursive(val,cur->right);
+    }
+    if(cur->data>val){
+        return search_recursive(val,cur->left);
     }
     return cur;
 }
