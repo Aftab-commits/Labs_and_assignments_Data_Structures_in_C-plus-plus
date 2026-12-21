@@ -116,17 +116,33 @@ public:
     }
 };
 
-void get_codes(node* root, string code){
-
+void get_codes(node * root,string code){
     if(root == nullptr){
         return;
     }
     if(root->left == nullptr && root->right == nullptr){
         cout<<root->data<<" : "<<code<<endl;
     }
-    
-    get_codes(root->left, code+ "0");
-    get_codes(root->right, code + "1");
+
+    get_codes(root->left,code+"0");
+    get_codes(root->right,code+"1");
+}
+
+void decode(node * root, string code){
+    // i have to decode from the binary data
+    node * cur = root;
+    for(char bit : code){
+        if(bit == '0'){
+            cur = cur->left;
+        }
+        if(bit == '1'){
+            cur = cur->right;
+        }
+        if(cur->left == nullptr && cur->right == nullptr){
+            cout<<cur->data<<" ";
+            cur = root;
+        }
+    }
 }
 
 int main()
@@ -164,5 +180,9 @@ int main()
         h_min.add(par);
     }
 
+
+
     get_codes(root, "");
+    decode(root,"00111000");
+    cout<<endl;
 }
